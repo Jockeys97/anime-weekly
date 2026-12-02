@@ -163,7 +163,7 @@ describe('SEO sitemap', () => {
     expect(siteUrl({ NODE_ENV: 'development', VERCEL_PROJECT_PRODUCTION_URL: 'production.example' }).href).toBe('http://localhost:3000/');
     expect(siteUrl({}).href).toBe('http://localhost:3000/');
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://custom.example');
-    expect(robots()).toEqual({ rules: { userAgent: '*', allow: '/', disallow: '/api/' }, sitemap: ['https://custom.example/sitemap.xml', ...sitemapUrls()] });
+    expect(robots()).toEqual({ rules: [{ userAgent: '*', allow: '/', disallow: '/api/' }, { userAgent: expect.arrayContaining(['GPTBot']), disallow: '/' }], sitemap: ['https://custom.example/sitemap.xml', ...sitemapUrls()] });
   });
   it('escapes script termination in JSON-LD without changing its data', () => {
     const data = { name: '</script><script>alert(1)</script>' };

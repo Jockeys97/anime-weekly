@@ -100,7 +100,7 @@ it('caches valid reads with five-minute ISR and retries Blob errors and misses o
   expect(await readAniListSnapshotSeason(2026, 'fall')).toEqual(snapshot);
   expect(await readAniListSnapshotSeason(2026, 'fall')).toEqual(snapshot);
   expect(get).toHaveBeenCalledTimes(3);
-  expect(unstable_cache).toHaveBeenCalledWith(expect.any(Function), ['anilist-season-v1', currentKey], { revalidate: 300, tags: [ANILIST_SNAPSHOT_TAG, currentKey] });
+  expect(unstable_cache).toHaveBeenCalledWith(expect.any(Function), ['anilist-season-v1', currentKey], { revalidate: 21600, tags: [ANILIST_SNAPSHOT_TAG, currentKey] });
   expect(get).toHaveBeenCalledWith(currentKey, expect.objectContaining({ access: 'private', useCache: false }));
   await refreshAniListSnapshot(new Date());
   expect((await readAniListSnapshotSeason(2026, 'fall'))?.savedAt).toBe(new Date().toISOString());

@@ -5,7 +5,10 @@ import { getSeason, type AniListAnime } from '@/lib/anilist';
 import { currentSeason, isSeason, shiftSeason, type AnimeSeason, type Season } from '@/lib/season';
 
 export const ANILIST_SNAPSHOT_TAG = 'anilist-snapshot';
-export const SNAPSHOT_REVALIDATE = 300;
+// The snapshot is written once a day by the cron, which expires these entries
+// with revalidateTag (season key and manifest key, expire: 0) right after each
+// successful put(); the TTL is only a safety net, so it can be long.
+export const SNAPSHOT_REVALIDATE = 21600;
 const MAX_PAGES = 10;
 const MANIFEST_KEY = 'anilist/manifest.json';
 const configured = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
